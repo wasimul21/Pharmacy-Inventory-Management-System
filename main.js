@@ -1,7 +1,9 @@
 /* ============================================================
    PharmaCare - Electron desktop wrapper
-   Starts the Node backend (server.js) in the background and shows
-   the app in its own window - no browser needed.
+   Runs server.js using Electron's own built-in Node (no separate
+   Node.js install needed) and shows the app in its own window.
+   User data (database + prescriptions) is kept in the userData
+   folder so it stays writable after packaging into an .exe.
    ============================================================ */
 const { app, BrowserWindow, dialog, ipcMain, Menu, shell } = require('electron');
 const { spawn } = require('child_process');
@@ -11,6 +13,10 @@ const path = require('path');
 const fs = require('fs');
 
 let win = null, serverProc = null, serverLog = '';
+
+// Only one copy of the app at a time
+if (!app.requestSingleInstanceLock()) { app.quit(); }
+app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -36,20 +42,24 @@ function waitForServer(port, timeoutMs = 20000) {
 }
 
 function startServer(port) {
-  // The backend uses node:sqlite (Node 22.5+). We run it with the system Node.js.
-  const nodeCmd = process.platform === 'win32' ? 'node.exe' : 'node';
-  serverProc = spawn(nodeCmd, [path.join(__dirname, 'server.js')], {
-    cwd: __dirname,
-    env: { ...process.env, PORT: String(port), DATA_DIR: __dirname },
+  // Writable folder: C:\Users\<name>\AppData\Roaming\PharmaCare
+  const dataDir = app.getPath('userData');
+  fs.mkdirSync(dataDir, { recursive: true });
+
+  // First run: if a starter database is bundled, copy it. Otherwise server.js creates a fresh one.
+  const dbSrc = path.join(__dirname, 'pharmacy.db');
+  const dbDest = path.join(dataDir, 'pharmacy.db');
+  try { if (!fs.existsSync(dbDest) && fs.existsSync(dbSrc)) fs.copyFileSync(dbSrc, dbDest); } catch (e) { serverLog += String(e); }
+
+  // Electron's own Node runs server.js (needs Electron 33+ for node:sqlite)
+  serverProc = spawn(process.execPath, [path.join(__dirname, 'server.js')], {
+    cwd: dataDir,
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', PORT: String(port), DATA_DIR: dataDir },
     windowsHide: true
   });
   serverProc.stdout.on('data', d => { serverLog += d; });
   serverProc.stderr.on('data', d => { serverLog += d; });
-  serverProc.on('error', err => {
-    serverLog += err.code === 'ENOENT'
-      ? 'Node.js was not found. Install Node.js 22.5 or newer from https://nodejs.org and restart.'
-      : String(err);
-  });
+  serverProc.on('error', err => { serverLog += String(err); });
 }
 
 async function createWindow() {
