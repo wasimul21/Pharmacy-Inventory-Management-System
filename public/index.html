@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmaCare - Pharmacy Inventory Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <form id="login-form" class="login-card">
+      <div class="logo">💊</div>
+      <h1>PharmaCare</h1>
+      <p class="muted">Pharmacy Inventory Management System</p>
+      <label>Username</label>
+      <input id="login-username" autocomplete="username" required autofocus>
+      <label>Password</label>
+      <input id="login-password" type="password" autocomplete="current-password" required>
+      <div id="login-error" class="error"></div>
+      <button class="btn primary block" type="submit">Login</button>
+      <div class="demo">
+        <b>Demo accounts</b><br>
+        Admin: <code>admin</code> / <code>admin123</code><br>
+        Staff: <code>staff</code> / <code>staff123</code>
+      </div>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <div class="brand">💊 PharmaCare</div>
+      <nav id="nav"></nav>
+      <div class="user-box">
+        <div id="user-name"></div>
+        <span id="user-role" class="badge"></span>
+        <button id="logout-btn" class="btn ghost block">Logout</button>
+      </div>
+    </aside>
+    <main id="content"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="modal-root2"></div>
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

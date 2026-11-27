@@ -1,0 +1,18 @@
+{
+  "name": "pharmacare-ims",
+  "productName": "PharmaCare",
+  "version": "2.0.0",
+  "description": "Pharmacy Inventory Management System - Electron desktop app (HTML, CSS, JavaScript, Node.js, SQLite)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0"
+  },
+  "license": "MIT",
+  "allowScripts": {
+    "electron@37.10.3": true
+  }
+}
