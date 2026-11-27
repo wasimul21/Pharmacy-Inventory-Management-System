@@ -1,32 +1,46 @@
-# PharmaCare – Pharmacy Inventory Management System (Desktop)
+# PharmaCare – Pharmacy Inventory Management System
 
-HTML + CSS + JavaScript (UI) · Node.js (backend) · SQLite (database) · Electron (desktop window)
+HTML + CSS + JavaScript (UI) · Node.js (Backend) · SQLite (Database) · Electron (Desktop Application)
 
-## Run in VS Code (no browser needed)
-Requirements: **Node.js 22.5 or newer** (https://nodejs.org, LTS) and internet for the first install.
+## Run in VS Code
 
-    npm install      # one time only (downloads Electron)
-    npm start        # opens the PharmaCare desktop window
+Requirements: Node.js 22.5 or newer.
 
-Or press **F5** in VS Code, or double-click `start.bat` (Windows).
+```bash
+npm install
+npm start
+```
 
-Run only the backend (and open http://localhost:3000 yourself): `npm run server`
+Or press F5 in VS Code, or double-click `start.bat` (Windows).
 
-| Role  | Username | Password |
-|-------|----------|----------|
-| Admin | admin    | admin123 |
-| Staff | staff    | staff123 |
+Run only the backend:
 
-Database: `pharmacy.db` (auto-created with sample data; delete it to reset).
-Prescription photos: `prescriptions/` folder.
+```bash
+npm run server
+```
+
+## Login Credentials
+
+| Role | Username | Password |
+|---|---|---|
+| Admin | admin | admin123 |
+| Staff | staff | staff123 |
+
+## Database
+
+- Database: `pharmacy.db`
+- Prescription photos: `prescriptions/` folder.
 
 ## Features
-- Role-based login (Admin / Staff), dashboard with 4 cards + alerts
-- Medicine CRUD with batch, expiry, rack/shelf location, Rx-required flag
-- Generic-name search & alternative suggestion when a brand is unavailable
-- Expiry (expired or <30 days) -> red + blocked from sale; Low stock (<10) warning
-- POS cart, auto stock minus, invoice print / Save as PDF
-- Customer ledger (due / khata) with payment receiving
-- Prescription upload (mandatory for Rx medicines) + prescription records page
-- Sales return by invoice with stock plus (cash refund or adjust against due)
-- Sales report by date range (net of returns, profit, due given/collected)
+
+- Role-based login (Admin / Staff).
+- Dashboard with 4 cards and alerts.
+- Medicine CRUD with batch, expiry and rack/shelf location.
+- Generic-name search and alternative suggestions.
+- Expired medicine blocking and low-stock warnings.
+- POS cart and automatic stock updates.
+- Invoice printing and PDF saving.
+- Customer ledger and payment receiving.
+- Prescription upload and records.
+- Sales return management.
+- Sales reports with profit and due tracking.
